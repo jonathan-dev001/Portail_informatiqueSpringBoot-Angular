@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gérer les Cours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="css/custom.css" th:href="@{/css/custom.css}" rel="stylesheet" />
+    <style>
+      /* Additional CSS for Manage Courses page */
+      .header {
+        background: linear-gradient(135deg, #00c6ff, #0072ff); /* Gradient for header background */
+        padding: 100px 0;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: #f8f9fa; /* Light grey background on row hover */
+      }
+
+      .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #ddd;
+        font-size: 1.25rem;
+        font-weight: bold;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .card-footer {
+        background-color: #f8f9fa;
+        border-top: 1px solid #ddd;
+        padding: 10px 20px;
+        text-align: center;
+      }
+
+      .card-footer .btn {
+        width: 100%; /* Full width buttons in card footer */
+        border-radius: 5px;
+      }
+
+      i.fas.fa-file-pdf {
+        color: #dc3545; /* Red color for PDF icon */
+      }
+
+      .row.g-4 {
+        gap: 1.5rem; /* Spacing between document cards */
+      }
+
+      .list-group-item {
+        border: none;
+      }
+
+      .list-group-item:not(:last-child) {
+        border-bottom: 1px solid #ddd;
+      }
+
+      .list-group-item:hover {
+        background-color: #f8f9fa;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <navbar th:replace="professor/inc/navbar :: navbar"></navbar>
+
+    <header class="header bg-info text-white text-center py-5 mb-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <h1 class="display-4">Gérer Vos Cours</h1>
+            <p class="lead">Créez, mettez à jour et supprimez des cours, ainsi que filtrez-les par nom ou description.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container flex-grow-1">
+      <div class="d-flex justify-content-between mb-3">
+        <input type="text" id="searchCourse" onkeyup="filterCourses()" placeholder="Rechercher des cours..." class="form-control" />
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="course : ${courses}">
+                <td th:text="${course.name}"></td>
+                <td th:text="${course.description}"></td>
+                <td>
+                  <a th:href="@{/professor/courseDetails/{id}(id=${course.id})}" title="Aperçu" class="text-info"><i class="fas fa-eye" style="font-size: 1.5em"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer mt-auto py-4 bg-dark text-white">
+      <div class="container text-center">
+        <p class="m-0">&copy; 2024 Tous Droits Réservés</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function filterCourses() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchCourse");
+        filter = input.value.toUpperCase();
+        table = document.getElementsByTagName("table")[0];
+        tr = table.getElementsByTagName("tr");
+        for (i = 1; i < tr.length; i++) {
+          td = tr[i].getElementsByTagName("td")[0];
+          if (td) {
+            txtValue = td.textContent || td.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display = "none";
+            }
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
