@@ -1,0 +1,129 @@
+
+:root {
+    --greenSeaweed: rgba(2, 128, 144, 1);
+    --blueQueen: rgba(69, 105, 144, 1);
+    --black: rgba(0, 0, 0, 1);
+    --blackDarker: rgba(20, 20, 20, 1); /* slightly darker version */
+}
+
+
+body {
+    background-color: var(--black);
+    font-family: 'Asap', sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #333333, #4794c7);
+}
+
+.navbar-brand {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    z-index: -1;
+    animation: waves 6s infinite linear;
+}
+
+.shape:first-child {
+    left: -10%;
+    top: 20%;
+    background-color: rgba(69, 105, 144, 0.15);
+}
+
+.shape:last-child {
+    right: -10%;
+    bottom: 20%;
+    background-color: rgba(2, 128, 144, 0.2);
+    animation-duration: 7s;
+}
+
+.formstage {
+    overflow: hidden;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 5px 10px 10px rgba(2, 128, 144, 0.2);
+}
+
+.formstage h4 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formstage label {
+    font-weight: bold;
+}
+
+.formstage input,
+.formstage select,
+.formstage textarea {
+    display: block;
+    border-radius: 5px;
+    font-size: 16px;
+    background: white;
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.formstage button {
+    cursor: pointer;
+    color: #fff;
+    font-size: 16px;
+    text-transform: uppercase;
+    width: 100%;
+    border: 0;
+    padding: 10px 0;
+    border-radius: 5px;
+    background-color: var(--black);
+    transition: background-color 300ms;
+}
+
+.formstage button:hover {
+    background-color: var(--blackDarker);
+}
+
+@keyframes waves {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.footer p {
+    margin: 0;
+}
