@@ -2,6 +2,8 @@ package com.prithvi.demo.controller.administrator;
 
 import java.util.Optional;
 
+import com.prithvi.demo.model.Student;
+import com.prithvi.demo.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
