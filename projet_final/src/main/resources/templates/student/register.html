@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inscription Étudiant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link th:href="@{/css/formulaire.css}" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="register-page" style="background-image: url('/img/photoEcole.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Plateforme Éducative</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/}">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/login}">Connexion</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div th:if="${errorUsername}">
+        <div class="alert alert-danger" role="alert" th:text="${errorUsername}"></div>
+      </div>
+      <div th:if="${errorEmail}">
+        <div class="alert alert-danger" role="alert" th:text="${errorEmail}"></div>
+      </div>
+      <div th:if="${success}">
+        <div class="alert alert-success" role="alert" th:text="${success}"></div>
+      </div>
+      <form th:action="@{/student/register}" method="post" class="login-form needs-validation" novalidate>
+        <h4>Inscription Étudiant</h4>
+        <div class="col-12">
+          <label for="username" class="form-label">Nom d'utilisateur</label>
+          <input type="text" name="username" class="form-control" id="username" placeholder="Nom d'utilisateur" required />
+          <div class="invalid-feedback">Veuillez fournir un nom d'utilisateur.</div>
+        </div>
+        <div class="col-12">
+          <label for="password" class="form-label">Mot de passe</label>
+          <input type="password" name="password" class="form-control" id="password" placeholder="Mot de passe" required />
+          <div class="invalid-feedback">Veuillez fournir un mot de passe.</div>
+        </div>
+        <div class="col-12">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" id="email" placeholder="Email" required />
+          <div class="invalid-feedback">Veuillez fournir un email valide.</div>
+        </div>
+        <div class="col-12">
+          <label for="program" class="form-label">Programme</label>
+          <input type="text" name="program" class="form-control" id="program" placeholder="Programme" required />
+          <div class="invalid-feedback">Veuillez fournir un programme.</div>
+        </div>
+        <div class="col-12">
+          <label for="year" class="form-label">Année</label>
+          <select class="form-control" name="year" id="year" required>
+            <option value="">Sélectionnez l'année</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+          <div class="invalid-feedback">Veuillez sélectionner une année.</div>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary">S'inscrire</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer mt-auto py-4 bg-dark text-white">
+  <div class="container text-center">
+    <p class="m-0">&copy; 2024 Tous Droits Réservés</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function () {
+    "use strict";
+    var forms = document.querySelectorAll(".needs-validation");
+    Array.prototype.slice.call(forms).forEach(function (form) {
+      form.addEventListener(
+              "submit",
+              function (event) {
+                if (!form.checkValidity()) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }
+                form.classList.add("was-validated");
+              },
+              false
+      );
+    });
+  })();
+</script>
+</body>
+</html>
