@@ -1,0 +1,111 @@
+
+
+.navbar {
+    background: linear-gradient(135deg, #00c6ff, #0056b3);
+}
+
+.navbar-brand {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.login-form, .register-form {
+    height: auto;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.13);
+    position: relative;
+    margin: auto;
+    margin-top: 80px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 50px 35px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.login-form h4, .register-form h4 {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.login-form label, .register-form label {
+    display: block;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.login-form input, .register-form input {
+    display: block;
+    height: 50px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 3px;
+    padding: 0 10px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #ffffff;
+}
+
+.login-form ::placeholder, .register-form ::placeholder {
+    color: #e5e5e5;
+}
+
+.login-form button, .register-form button {
+    margin-top: 30px;
+    width: 100%;
+    background-color: #ffffff;
+    color: #080710;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-form .text-center p, .register-form .text-center p {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-form .text-center a, .register-form .text-center a {
+    display: block;
+    margin-top: 10px;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.login-form .btn-success, .register-form .btn-success {
+    background-color: rgba(72, 187, 120, 0.8);
+}
+
+.login-form .btn-info, .register-form .btn-info {
+    background-color: rgba(58, 123, 213, 0.8);
+}
+
+.login-form .btn-success:hover, .login-form .btn-info:hover,
+.register-form .btn-success:hover, .register-form .btn-info:hover {
+    background-color: rgba(255, 255, 255, 0.47);
+}
