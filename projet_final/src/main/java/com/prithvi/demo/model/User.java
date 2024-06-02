@@ -5,7 +5,7 @@ import lombok.Data;
 
 @MappedSuperclass
 @Data
-public abstract class
+public class
 User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

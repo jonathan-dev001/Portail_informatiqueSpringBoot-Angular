@@ -1,10 +1,10 @@
 package com.prithvi.demo.service;
 
 import com.prithvi.demo.model.Student;
+import com.prithvi.demo.model.User;
 import com.prithvi.demo.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.AuthorityUtils;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
