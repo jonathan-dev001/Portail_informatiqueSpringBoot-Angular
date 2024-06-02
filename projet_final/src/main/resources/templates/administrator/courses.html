@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gérer les Cours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="css/custom.css" th:href="@{/css/custom.css}" rel="stylesheet" />
+    <style>
+      /* Additional CSS for Manage Courses page */
+      .header {
+        background: linear-gradient(135deg, #00c6ff, #0072ff); /* Gradient for header background */
+        padding: 100px 0;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: #f8f9fa; /* Light grey background on row hover */
+      }
+
+      .table th,
+      .table td {
+        vertical-align: middle; /* Center align text vertically */
+      }
+
+      .search-bar {
+        margin-bottom: 20px;
+      }
+
+      .btn-danger {
+        transition: background-color 0.3s, transform 0.3s;
+      }
+
+      .btn-danger:hover {
+        background-color: #dc3545;
+        transform: scale(1.05);
+      }
+
+      .btn-danger:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <navbar th:replace="administrator/inc/navbar :: navbar"></navbar>
+
+    <header class="header bg-info text-white text-center py-5 mb-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <h1 class="display-4">Gérer les Cours</h1>
+            <p class="lead">Aperçu et gestion de tous les cours.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container flex-grow-1">
+      <div class="search-bar">
+        <input type="text" id="searchInput" onkeyup="filterCourses()" placeholder="Rechercher des cours..." class="form-control" />
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Professeur</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseTableBody">
+              <tr th:each="course : ${courses}">
+                <td th:text="${course.name}"></td>
+                <td th:text="${course.description}"></td>
+                <td th:text="${course.professor.username}"></td>
+                <td>
+                  <a th:href="@{'/admin/deleteCourse/' + ${course.id}}" class="btn btn-danger btn-sm" th:onclick="'return confirm(\'Êtes-vous sûr de vouloir supprimer ce cours?\');'"><i class="fas fa-trash"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer mt-auto py-4 bg-dark text-white">
+      <div class="container text-center">
+        <p class="m-0">&copy; 2024 Tous Droits Réservés</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function filterCourses() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toLowerCase();
+        let tableBody = document.getElementById("courseTableBody");
+        let tr = tableBody.getElementsByTagName("tr");
+
+        for (let i = 0; i < tr.length; i++) {
+          let td = tr[i].getElementsByTagName("td")[0];
+          if (td) {
+            let txtValue = td.textContent || td.innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display = "none";
+            }
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

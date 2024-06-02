@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gérer les Étudiants</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="css/custom.css" th:href="@{/css/custom.css}" rel="stylesheet" />
+    <style>
+      .header {
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        padding: 100px 0;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .card {
+        border: none;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .footer {
+        background: #343a40;
+        color: #ccc;
+        padding: 20px 0;
+      }
+
+      .footer p {
+        margin: 0;
+      }
+
+      .container .row .col-md-4 {
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        width: 100%;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+
+      .btn-primary:hover,
+      .btn-dark:hover {
+        transform: scale(1.05);
+      }
+
+      .btn-primary:focus,
+      .btn-dark:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+
+      input#searchInput {
+        font-size: 1rem;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+      }
+
+      .login-form {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .login-form label {
+        font-weight: 500;
+        font-size: 1rem;
+      }
+
+      .login-form input {
+        font-size: 1rem;
+        border-radius: 5px;
+      }
+
+      .login-form button {
+        font-size: 1rem;
+        border-radius: 5px;
+        padding: 10px 20px;
+      }
+
+      .login-form .btn {
+        width: auto;
+      }
+
+      .login-form .text-center a {
+        margin: 5px 0;
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <navbar th:replace="administrator/inc/navbar :: navbar"></navbar>
+
+    <header class="header bg-info text-white text-center py-5 mb-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <h1 class="display-4">Gérer les Étudiants</h1>
+            <p class="lead">Mettre à jour et supprimer les dossiers des étudiants.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container flex-grow-1">
+      <div class="d-flex justify-content-between mb-3">
+        <input type="text" id="searchStudent" onkeyup="filterStudents()" placeholder="Rechercher des étudiants.." class="form-control" style="width: 80%" />
+      </div>
+      <div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+        <span th:text="${errorMessage}"></span>
+      </div>
+      <div th:if="${successMessage}" class="alert alert-success" role="alert">
+        <span th:text="${successMessage}"></span>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <table class="table table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Programme</th>
+                <th>Année</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="student : ${students}">
+                <td th:text="${student.username}"></td>
+                <td th:text="${student.email}"></td>
+                <td th:text="${student.program}"></td>
+                <td th:text="${student.year}"></td>
+                <td>
+                  <a th:href="@{/admin/editStudent/{id}(id=${student.id})}" title="Modifier" class="text-warning"><i class="fa-solid fa-arrow-rotate-left" style="font-size: 1.5em"></i></a>
+                  <a th:href="@{/admin/deleteStudent/{id}(id=${student.id})}" title="Supprimer" class="text-danger" th:onclick="'return confirm(\'Êtes-vous sûr de vouloir supprimer cet étudiant?\');'"><i class="fas fa-trash-alt" style="font-size: 1.5em"></i></a>
+                  <a href="#" class="text-primary" title="Modifier le mot de passe" data-bs-toggle="modal" data-bs-target="#changePasswordModal" th:data-student-id="${student.id}" th:data-student-username="${student.username}"><i class="fas fa-key" style="font-size: 1.5em"></i></a>
+                  <a th:href="@{/admin/toggleStudentStatus/{id}(id=${student.id})}" title="Toggle Active Status" th:class="${student.active} ? 'text-success' : 'text-danger'" th:onclick="'return confirm(\'Êtes-vous sûr de vouloir changer le statut de cet étudiant?\');'"><i class="fas fa-power-off" style="font-size: 1.5em"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="changePasswordModalLabel">Modifier le mot de passe</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form th:action="@{/admin/changePasswordStudent}" method="post" class="needs-validation" novalidate>
+              <input type="hidden" id="studentId" name="studentId" />
+              <div class="mb-3">
+                <label for="username" class="form-label">Nom d'utilisateur</label>
+                <input type="text" class="form-control" id="username" name="username" readonly />
+              </div>
+              <div class="mb-3">
+                <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+                <input type="password" class="form-control" id="newPassword" name="newPassword" required />
+                <div class="invalid-feedback">Veuillez fournir un mot de passe.</div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Modifier</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer mt-auto py-4 bg-dark text-white">
+      <div class="container text-center">
+        <p class="m-0">&copy; 2024 Tous Droits Réservés</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function filterStudents() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchStudent");
+        filter = input.value.toUpperCase();
+        table = document.getElementsByTagName("table")[0];
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+          td = tr[i].getElementsByTagName("td")[0];
+          if (td) {
+            txtValue = td.textContent || td.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display = "none";
+            }
+          }
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var changePasswordModal = document.getElementById("changePasswordModal");
+        changePasswordModal.addEventListener("show.bs.modal", function (event) {
+          var button = event.relatedTarget;
+          var studentId = button.getAttribute("data-student-id");
+          var studentUsername = button.getAttribute("data-student-username");
+
+          var modalTitle = changePasswordModal.querySelector(".modal-title");
+          var modalBodyInputId = changePasswordModal.querySelector(".modal-body input#studentId");
+          var modalBodyInputUsername = changePasswordModal.querySelector(".modal-body input#username");
+
+          modalTitle.textContent = "Modifier le mot de passe pour " + studentUsername;
+          modalBodyInputId.value = studentId;
+          modalBodyInputUsername.value = studentUsername;
+        });
+      });
+
+      // Example starter JavaScript for disabling form submissions if there are invalid fields
+      (function () {
+        "use strict";
+        var forms = document.querySelectorAll(".needs-validation");
+        Array.prototype.slice.call(forms).forEach(function (form) {
+          form.addEventListener(
+            "submit",
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add("was-validated");
+            },
+            false
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>
